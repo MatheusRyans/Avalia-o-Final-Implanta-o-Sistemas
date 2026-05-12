@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Pacientes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="logo">＋</div>
+      <h1>Clínica MediCare</h1>
+      <p>Sistema de Cadastro de Pacientes</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('cadastro')">Novo Paciente</button>
+      <button class="tab" onclick="showTab('lista')">Pacientes Cadastrados</button>
+    </div>
+
+    <!-- ABA CADASTRO -->
+    <div id="tab-cadastro" class="tab-content active">
+      <form id="formCadastro">
+        <div class="form-group">
+          <label for="nome">Nome Completo</label>
+          <input type="text" id="nome" placeholder="Ex: João da Silva" required />
+        </div>
+        <div class="form-group">
+          <label for="celular">Celular</label>
+          <input type="tel" id="celular" placeholder="(71) 99999-9999" required />
+        </div>
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="joao@email.com" required />
+        </div>
+        <button type="submit" id="btnCadastrar">Cadastrar Paciente</button>
+      </form>
+      <div id="mensagem" class="mensagem oculto"></div>
+    </div>
+
+    <!-- ABA LISTA -->
+    <div id="tab-lista" class="tab-content">
+      <div class="lista-header">
+        <span id="total-pacientes">Carregando...</span>
+        <button onclick="carregarPacientes()" class="btn-refresh">↻ Atualizar</button>
+      </div>
+      <div id="lista-pacientes"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
